@@ -1,12 +1,72 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Supreme Beauty — a new standard for beauty built on science, research, ingredient transparency, access, and community."><link rel="icon" type="image/png" href="SBfavicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Supreme Beauty | Supreme Beauty</title></head><body><div class="cursor-glow"></div><header class="topbar">
-  <a href="index.html" class="nav-logo"><img src="SBlogo.PNG" alt="Supreme Beauty Logo"></a>
-  <button class="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
-  <nav class="nav-links">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Supreme Beauty — a new standard for beauty built on science, research, ingredient transparency, access, and community."><link rel="icon" type="image/png" href="SBfavicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="editorial.css"><title>Supreme Beauty | Supreme Beauty</title></head><body class="home-page"><a class="skip-link" href="#main-content">Skip to content</a><header class="topbar">
+  <a href="index.html" class="nav-logo"><img src="SBlogo.PNG" alt=""><span>Supreme Beauty</span></a>
+  <button class="mobile-menu" type="button" aria-label="Open menu" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
     <a href="index.html">Home</a><a href="shop.html">Products</a><a href="research.html">Research</a><a href="acquisitions.html">Partnerships</a><a href="connect.html">Find a Salon</a><a href="about.html">About</a>
     <button class="theme-toggle" type="button">Dark</button>
   </nav>
-</header><main>
-<section class="hero"><div class="hero-copy reveal"><p class="kicker">Welcome to the Beauty Revolution.</p><h1>Beauty you can trust.</h1><p>Research-backed products, honest science, and a growing network of partners, all in one place.</p><div class="hero-actions"><a href="shop.html" class="btn btn-dark">See Products</a><a href="research.html" class="btn btn-line">Read the Research</a></div></div><div class="hero-image reveal"><img src="bottlesSB.png" alt="Supreme Beauty products"></div></section>
-<section class="home-grid three"><a class="home-tile reveal" href="shop.html"><span>01</span><h2>Products</h2><p>Quality products you can understand. Join the waitlist for first access.</p></a><a class="home-tile reveal" href="research.html"><span>02</span><h2>Research</h2><p>Plain-language summaries of peer-reviewed beauty science.</p></a><a class="home-tile reveal" href="acquisitions.html"><span>03</span><h2>Partnerships</h2><p>Own a salon, store, or brand? Build the Supreme Standard with us.</p></a></section>
-<section class="cta-section"><p class="kicker">Join Supreme Beauty</p><h2>Get early access.</h2><p>First access to products and new research.</p><a href="waitlist.html" class="btn btn-dark">Join the Waitlist</a></section>
+</header><main id="main-content" tabindex="-1">
+<section class="campaign" aria-labelledby="home-title">
+  <picture class="campaign-image">
+    <source media="(max-width: 640px)" srcset="supreme-editorial-mobile.webp">
+    <img src="supreme-editorial.webp" alt="Beauty portrait cropped from the lips to the shoulders" width="1536" height="556" fetchpriority="high">
+  </picture>
+  <div class="campaign-content">
+    <h1 id="home-title">Beauty you<br>can <em>trust.</em></h1>
+    <p>Research-backed products, honest science, and a growing network of beauty professionals.</p>
+    <div class="hero-actions">
+      <a href="shop.html" class="btn btn-dark">Explore products</a>
+      <a href="research.html" class="btn btn-line">Read the research</a>
+    </div>
+  </div>
+  <a class="campaign-index" href="#approach">Discover Supreme Beauty <span aria-hidden="true"></span></a>
+</section>
+
+<section class="editorial-section editorial-research" id="approach" aria-labelledby="approach-title">
+  <div class="editorial-copy reveal">
+    <p class="kicker">Supreme Research</p>
+    <h2 id="approach-title">Beauty, <em>explained.</em></h2>
+    <p>Explore the science behind hair, scalp, skin, and ingredients. Our research library makes published studies easier to understand and links you to the original sources.</p>
+    <a href="research.html" class="editorial-link">Explore the research library</a>
+  </div>
+  <figure class="editorial-image reveal">
+    <img src="supreme-research.webp" loading="lazy" alt="Beauty research still life with a glass dropper, oil droplets, and warm light" width="630" height="710">
+  </figure>
+</section>
+
+<section class="editorial-section editorial-products" aria-labelledby="products-title">
+  <figure class="editorial-image reveal">
+    <img src="bottlesSB.png" loading="lazy" alt="Supreme Beauty branded hair and skincare bottles">
+  </figure>
+  <div class="editorial-copy reveal">
+    <p class="kicker">Products</p>
+    <h2 id="products-title">Know what’s in <em>your routine.</em></h2>
+    <p>Discover hair, scalp, skin, makeup, and beauty tools. Join the waitlist for first access to the Supreme Beauty collection.</p>
+    <a href="shop.html" class="editorial-link">Explore products</a>
+  </div>
+</section>
+
+<section class="home-directory" aria-labelledby="connect-title">
+  <div class="reveal">
+    <p class="kicker">Supreme Connect</p>
+    <h2 id="connect-title">Find your beauty people.</h2>
+    <p>Search the interactive map by ZIP code to discover nearby salons, barbershops, beauty stores, and other beauty services.</p>
+    <a href="connect.html#finder" class="btn btn-dark">Open the salon map</a>
+  </div>
+  <div class="reveal">
+    <p class="kicker">Partnerships &amp; Acquisitions</p>
+    <h2>Build the standard together.</h2>
+    <p>Own a salon, store, or beauty brand? Get in touch about joining the Supreme Beauty network.</p>
+    <a href="acquisitions.html" class="editorial-link">Explore partnerships</a>
+  </div>
+</section>
+
+<section class="cta-section home-join">
+  <div class="reveal">
+    <p class="kicker">Join Supreme Beauty</p>
+    <h2>Get early access.</h2>
+    <p>Be first to hear about products, new research, and community events.</p>
+    <a href="waitlist.html" class="btn btn-dark">Join the waitlist</a>
+  </div>
+</section>
 </main><footer class="footer"><img src="SBlogo.PNG" alt="Supreme Beauty Logo"><div><p>© 2026 Supreme Beauty. Beauty retail, rebuilt with trust.</p><p class="micro"><a href="services.html">What We Do</a> · <a href="standard.html">Supreme Standard</a> · <a href="community.html">Community</a> · <a href="waitlist.html">Join</a> · <a href="https://www.linkedin.com/in/jessica-supreme/" target="_blank" rel="noopener">Founder on LinkedIn</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p><p class="micro">Science. Research. Ingredient Transparency. Access. Community.</p></div></footer><script src="script.js"></script><script src="chatbot.js" defer></script></body></html>
