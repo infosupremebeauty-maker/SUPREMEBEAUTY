@@ -7,7 +7,7 @@ Research: 7 articles, each based on peer-reviewed sources with a Sources list.
 Sections with no verified peer-reviewed source (Claims & Marketing, Inside the Bottle) are intentionally empty.
 To add an article, only cite sources you have read and verified (journal, year, DOI).
 
-Waitlist form submits through FormSubmit to jessica.supreme2@gmail.com. The first submission triggers a verification email that must be confirmed once.
+The waitlist and partnership inquiry forms submit through FormSubmit to infosupremebeauty@gmail.com. Confirm the activation email sent by FormSubmit when the new recipient receives its first submission.
 Before launch, consider replacing it with a proper email/CRM tool.
 
 Assets: SBlogo.PNG, bottleSB.png, bottlesSB.png, pinkbottle.png, packagingSB.png, jessicahold.png, SBfavicon.png
