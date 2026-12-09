@@ -44,6 +44,15 @@ document.addEventListener('pointerdown', (event) => {
 });
 matchMedia('(max-width: 980px)').addEventListener('change', () => setMenu(false));
 
+// Launch navigation: keep future sections/pages available while hiding their top-level tabs.
+navLinks?.querySelectorAll('a').forEach((link) => {
+  const destination = new URL(link.href, location.href).pathname.split('/').pop();
+  if (['research.html', 'acquisitions.html', 'connect.html'].includes(destination)) {
+    link.hidden = true;
+  }
+  if (destination === 'shop.html') link.textContent = 'Shop';
+});
+
 const pageName = (path) => path.split('/').pop().replace(/\.html$/, '') || 'index';
 navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
