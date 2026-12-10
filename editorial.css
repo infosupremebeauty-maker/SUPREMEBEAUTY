@@ -980,7 +980,7 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
 
 
 
-/* Preview: remove the blurred background extension and rotate the hero photo to landscape orientation. */
+/* Preview: keep the hero photo upright in a wide, full-bleed frame. */
 .home-page .campaign-image {
   overflow: hidden;
   background: #3b2923;
@@ -990,25 +990,13 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
 }
 .home-page .campaign-image img {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100vh;
-  height: 100vw;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover;
   object-position: center center;
-  transform: translate(-50%, -50%) rotate(90deg);
 }
-@media (max-width: 640px) {
-  .home-page .campaign-image img {
-    width: 100vh;
-    height: 100vw;
-    object-fit: cover;
-    object-position: center center;
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
-}
-
 
 /* Mobile hero: scale the full landscape hero composition down for phone screens. */
 @media (max-width: 640px) {
@@ -1023,15 +1011,7 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     background: #3b2923;
   }
   .home-page .campaign-image img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(76svh, 640px);
-    height: 100vw;
-    max-width: none;
-    object-fit: cover;
     object-position: center center;
-    transform: translate(-50%, -50%) rotate(90deg);
   }
   .home-page .campaign-content {
     width: min(100%, 560px);
