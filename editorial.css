@@ -809,3 +809,35 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
   .home-product-info h3 { font-size: 26px; }
   .home-products-footer { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Fresh homepage wig photography: portrait crop with face and hair prioritized */
+.home-page .home-product-art {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  overflow: hidden;
+}
+.home-page .home-product-art > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+.home-page .home-product-art.curly-art > img {
+  object-position: center 13%;
+}
+.home-page .home-product-art.straight-art > img {
+  object-position: center 15%;
+}
+.home-page .home-product-art .product-art-label {
+  z-index: 2;
+}
+@media (max-width: 700px) {
+  .home-page .home-product-art {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+}
