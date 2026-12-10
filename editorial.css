@@ -841,3 +841,65 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     height: auto;
   }
 }
+
+
+/* Mobile refinement: retain Supreme Beauty's desktop editorial composition */
+@media (min-width: 360px) and (max-width: 700px) {
+  .home-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 3vw, 22px);
+  }
+  .home-product-art {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+  .home-product-info {
+    display: block;
+    padding-top: 12px;
+  }
+  .home-product-info h3 {
+    font-size: clamp(18px, 4.8vw, 25px);
+    line-height: 1.08;
+  }
+  .home-product-info .product-price {
+    padding-top: 7px;
+    font-size: 10px;
+  }
+  .home-products-footer {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .editorial-section.editorial-research {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(14px, 4vw, 24px);
+  }
+  .editorial-section.editorial-research .editorial-copy h2 {
+    font-size: clamp(27px, 7vw, 39px);
+    line-height: 1.02;
+  }
+  .editorial-section.editorial-research .editorial-copy > p:not(.kicker) {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .editorial-section.editorial-research .editorial-image img {
+    height: clamp(190px, 54vw, 270px);
+  }
+  .home-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-directory > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 14px;
+  }
+  .home-directory h2 {
+    font-size: clamp(23px, 6vw, 34px);
+    line-height: 1.05;
+  }
+}
+@media (max-width: 359px) {
+  .home-product-grid { grid-template-columns: 1fr; }
+}
