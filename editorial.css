@@ -996,3 +996,35 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     object-position: center center;
   }
 }
+
+
+/* Preview: preserve the full 6.jpg portrait while filling the wide hero with a soft image extension. */
+.home-page .campaign-image {
+  overflow: hidden;
+  background: #3b2923;
+}
+.home-page .campaign-image::before {
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background: url("6.jpg") center 38% / cover no-repeat;
+  content: "";
+  filter: blur(22px);
+  opacity: .48;
+  transform: scale(1.04);
+}
+.home-page .campaign-image img {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center center;
+}
+@media (max-width: 640px) {
+  .home-page .campaign-image::before {
+    background-position: center 30%;
+    filter: blur(16px);
+  }
+  .home-page .campaign-image img {
+    object-fit: contain;
+    object-position: center center;
+  }
+}
