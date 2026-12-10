@@ -1140,3 +1140,9 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
   .home-page .home-topbar .header-icon { width: 20px; }
   .home-page .home-topbar .header-icon svg { width: 17px; height: 17px; }
 }
+
+
+/* Blend the compact brand mark into the header so its white image canvas disappears. */
+.home-page .home-topbar .nav-mark img {
+  mix-blend-mode: multiply;
+}
