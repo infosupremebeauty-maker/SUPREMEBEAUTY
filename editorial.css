@@ -903,3 +903,77 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
 @media (max-width: 359px) {
   .home-product-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Homepage color story: keep the product edit light, then carry the dark editorial palette to the footer on every screen. */
+.home-page .editorial-research,
+.home-page .home-directory,
+.home-page .home-join,
+.home-page > .footer {
+  background: #211916;
+  color: #fbede1;
+}
+.home-page .editorial-research {
+  border-top: 1px solid #5b463e;
+}
+.home-page .editorial-research .editorial-copy h2,
+.home-page .home-directory h2,
+.home-page .home-join h2 {
+  color: #fbede1;
+}
+.home-page .editorial-research .editorial-copy h2 em {
+  color: #e1a99a;
+}
+.home-page .editorial-research .editorial-copy > p:not(.kicker),
+.home-page .home-directory p:not(.kicker),
+.home-page .home-join p:not(.kicker) {
+  color: #d9c3b6;
+}
+.home-page .editorial-research .editorial-link,
+.home-page .home-directory .editorial-link {
+  color: #fbede1;
+  border-color: #e1a99a;
+}
+.home-page .home-directory {
+  border-top: 1px solid #5b463e;
+  border-bottom: 1px solid #5b463e;
+}
+.home-page .home-directory > div + div {
+  border-color: #5b463e;
+}
+.home-page .home-join {
+  border-bottom: 1px solid #5b463e;
+}
+.home-page .home-join .btn-dark {
+  background: #fbede1;
+  border-color: #fbede1;
+  color: #211916;
+}
+.home-page .home-join .btn-dark:hover {
+  background: #e1a99a;
+  border-color: #e1a99a;
+}
+.home-page > .footer {
+  border-top: 0;
+  color: #d9c3b6;
+}
+.home-page > .footer .micro {
+  color: #e1a99a;
+}
+.home-page > .footer a:hover {
+  color: #fbede1;
+}
+@media (max-width: 700px) {
+  .home-page .editorial-research,
+  .home-page .home-directory,
+  .home-page .home-join,
+  .home-page > .footer {
+    background: #211916;
+  }
+  .home-page .editorial-research .editorial-image {
+    background: #30241f;
+  }
+  .home-page .home-directory > div + div {
+    border-color: #5b463e;
+  }
+}
