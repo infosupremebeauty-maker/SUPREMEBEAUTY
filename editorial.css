@@ -610,3 +610,202 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
   .home-page .campaign h1 { font-size: clamp(48px, 12vw, 72px); }
   .home-page .campaign-content > p:not(.campaign-kicker) { margin-top: 15px; }
 }
+
+
+/* Homepage product showcase: temporary, non-interactive collection mockups */
+.home-products {
+  padding: clamp(64px, 8vw, 118px) clamp(22px, 6vw, 100px) clamp(50px, 6vw, 85px);
+  background: #f0e1d6;
+  color: #32201b;
+}
+.home-products-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+.home-products-heading h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(46px, 6vw, 82px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+.home-products-heading h2 em { color: #87574b; font-weight: 400; }
+.home-products-heading > p {
+  max-width: 290px;
+  margin: 0 0 5px;
+  color: #665048;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.home-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 34px);
+}
+.home-product-card { min-width: 0; }
+.home-product-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(300px, 43vw, 570px);
+  overflow: hidden;
+  background: #d9c4b5;
+  isolation: isolate;
+}
+.home-product-art::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 42%, #f1e6dc 0%, #ddc8b8 53%, #c6aa98 100%);
+  content: "";
+}
+.home-product-art .product-art-label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: #6b4b3e;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+.home-product-art .wig-shape {
+  position: relative;
+  display: block;
+  width: 42%;
+  height: 68%;
+  margin-top: 36px;
+  border-radius: 48% 48% 38% 38% / 37% 37% 28% 28%;
+  background: linear-gradient(100deg, #100d0c 0%, #30201b 25%, #090807 52%, #3b2821 75%, #100d0c 100%);
+  filter: drop-shadow(0 24px 24px rgba(44,27,20,.2));
+}
+.home-product-art .wig-shape::before {
+  position: absolute;
+  top: -8%;
+  left: 19%;
+  width: 62%;
+  height: 32%;
+  border-radius: 50% 50% 42% 42%;
+  background: linear-gradient(90deg, #100d0c, #4a3027 45%, #100d0c);
+  content: "";
+}
+.home-product-art .wig-shape::after {
+  position: absolute;
+  top: 20%;
+  left: 27%;
+  width: 46%;
+  height: 72%;
+  border-radius: 48% 48% 18% 18%;
+  background: linear-gradient(90deg, #0a0908 0%, #34221c 45%, #080706 100%);
+  content: "";
+}
+.curly-art .wig-shape {
+  width: 47%;
+  height: 67%;
+  border-radius: 48% 48% 43% 43% / 39% 39% 30% 30%;
+  background:
+    radial-gradient(circle at 12% 15%, #3d2820 0 10%, transparent 11%),
+    radial-gradient(circle at 32% 7%, #130f0d 0 12%, transparent 13%),
+    radial-gradient(circle at 56% 4%, #3b271f 0 12%, transparent 13%),
+    radial-gradient(circle at 82% 13%, #100d0b 0 12%, transparent 13%),
+    radial-gradient(circle at 5% 38%, #1a120f 0 13%, transparent 14%),
+    radial-gradient(circle at 94% 40%, #251812 0 14%, transparent 15%),
+    radial-gradient(circle at 13% 65%, #3c281f 0 13%, transparent 14%),
+    radial-gradient(circle at 88% 70%, #120e0c 0 15%, transparent 16%),
+    linear-gradient(90deg, #100c0a, #493027 48%, #0d0a09);
+  background-size: 100% 100%;
+}
+.curly-art .wig-shape::before {
+  top: -11%;
+  left: 17%;
+  width: 66%;
+  height: 38%;
+  background: radial-gradient(ellipse, #3a271f 0%, #100c0a 72%);
+}
+.curly-art .wig-shape::after {
+  top: 23%;
+  left: 28%;
+  width: 44%;
+  height: 67%;
+  background: linear-gradient(90deg, #0c0908, #493027 48%, #0b0908);
+}
+.straight-art { background: #cdb7a7; }
+.straight-art::before {
+  background: radial-gradient(ellipse at 50% 42%, #f3e8df 0%, #d8c1b1 56%, #bfa392 100%);
+}
+.straight-art .wig-shape {
+  width: 40%;
+  height: 73%;
+  border-radius: 48% 48% 18% 18% / 32% 32% 7% 7%;
+  background: linear-gradient(90deg, #080706 0%, #3a261f 18%, #0c0908 43%, #39251e 65%, #090807 100%);
+}
+.straight-art .wig-shape::before {
+  top: -7%;
+  left: 18%;
+  width: 64%;
+  height: 25%;
+  border-radius: 50% 50% 35% 35%;
+  background: linear-gradient(90deg, #0c0908, #4a3026 48%, #0a0807);
+}
+.straight-art .wig-shape::after {
+  top: 17%;
+  left: 23%;
+  width: 54%;
+  height: 79%;
+  border-radius: 45% 45% 8% 8%;
+  background: linear-gradient(90deg, #090807 0%, #3b261e 35%, #0b0908 65%, #35221b 100%);
+}
+.home-product-info {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 0 0;
+}
+.home-product-info .product-type {
+  margin-bottom: 5px;
+  color: #87574b;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.home-product-info h3 {
+  color: #32201b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 500;
+}
+.home-product-info .product-price {
+  padding-top: 18px;
+  color: #665048;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.home-products-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid #cdb7a7;
+}
+.home-products-footer > span {
+  color: #80685b;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+@media (max-width: 700px) {
+  .home-products-heading { display: block; }
+  .home-products-heading > p { margin-top: 15px; }
+  .home-product-grid { grid-template-columns: 1fr; gap: 30px; }
+  .home-product-art { height: min(118vw, 480px); }
+  .home-product-art .wig-shape { width: 45%; }
+  .home-product-info h3 { font-size: 26px; }
+  .home-products-footer { align-items: flex-start; flex-direction: column; }
+}
