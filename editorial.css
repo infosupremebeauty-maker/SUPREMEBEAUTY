@@ -977,3 +977,22 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     border-color: #5b463e;
   }
 }
+
+
+/* Preview: show the complete hero photograph without cover-cropping. */
+.home-page .campaign-image {
+  background: #3b2923;
+}
+.home-page .campaign-image img {
+  object-fit: contain;
+  object-position: center center;
+}
+@media (max-width: 640px) {
+  .home-page .campaign-image {
+    height: 100%;
+  }
+  .home-page .campaign-image img {
+    object-fit: contain;
+    object-position: center center;
+  }
+}
