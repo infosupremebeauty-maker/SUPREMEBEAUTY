@@ -252,3 +252,20 @@ textarea{width:100%;padding:14px;border:1px solid var(--line);background:var(--w
 .loc{cursor:pointer}.loc.on,.loc:hover{background:var(--offwhite)}.leaflet-popup-content{line-height:1.5}.leaflet-popup-content a{color:#A58076;font-weight:700}
 .home-grid.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.home-grid.three{grid-template-columns:1fr}}
 .sbc-src{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:13px}.sbc-src a{color:var(--brand);font-weight:700;word-break:break-word}.sbc-dots:after{content:"";animation:sbd 1.2s steps(4) infinite}@keyframes sbd{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+
+/* Mobile dropdown contrast fix: menu text and hamburger stay Supreme Beauty brown in light and dark themes. */
+@media(max-width:980px){
+ .home-page .topbar .nav-links,
+ .home-page .topbar .nav-links.open,
+ body.dark .home-page .topbar .nav-links,
+ body.dark .home-page .topbar .nav-links.open{
+   background:#fffaf4!important;color:#21120e!important;border-bottom:1px solid #cdb7a7;
+   box-shadow:0 14px 24px rgba(33,18,14,.12);
+ }
+ .home-page .topbar .nav-links a,
+ body.dark .home-page .topbar .nav-links a{color:#21120e!important;text-shadow:none!important}
+ .home-page .topbar .nav-links a::after{background:#754638!important}
+ .home-page .topbar .mobile-menu span,
+ body.dark .home-page .topbar .mobile-menu span{background:#21120e!important}
+}
