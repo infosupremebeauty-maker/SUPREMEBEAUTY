@@ -1012,3 +1012,24 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     stroke-width: 1.7;
   }
 }
+
+
+/* Approved preview refinements: match the basket wordmark and give the hero portrait more presence. */
+.home-page .home-topbar .nav-logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: .18em;
+}
+.home-page .campaign-image img {
+  object-position: center 50%;
+}
+@media (max-width: 640px) {
+  .home-page .home-topbar .nav-logo {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: .13em;
+  }
+  .home-page .campaign-image img {
+    object-position: center 45%;
+  }
+}
