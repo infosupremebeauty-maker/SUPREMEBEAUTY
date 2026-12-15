@@ -1,29 +1,15 @@
 const body = document.body;
-const themeToggle = document.querySelector('.theme-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
 const navLinks = document.querySelector('.nav-links');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-function applyTheme(theme) {
-  body.classList.toggle('dark', theme === 'dark');
-  if (themeToggle) themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
-}
-
+// Supreme Beauty now uses the light palette throughout the site.
+body.classList.remove('dark');
 try {
-  applyTheme(localStorage.getItem('supremeBeautyTheme'));
+  localStorage.removeItem('supremeBeautyTheme');
 } catch {
-  applyTheme('light');
+  // The light palette remains active when browser storage is unavailable.
 }
-
-themeToggle?.addEventListener('click', () => {
-  const theme = body.classList.contains('dark') ? 'light' : 'dark';
-  applyTheme(theme);
-  try {
-    localStorage.setItem('supremeBeautyTheme', theme);
-  } catch {
-    // The current page still responds when browser storage is unavailable.
-  }
-});
 
 function setMenu(open) {
   if (!mobileMenu || !navLinks) return;
@@ -53,7 +39,7 @@ navLinks?.querySelectorAll('a').forEach((link) => {
   if (destination === 'shop.html') link.textContent = 'Shop';
 });
 
-const pageName = (path) => path.split('/').pop().replace(/\.html$/, '') || 'index';
+const pageName = (path) => path.split('/').pop().replace(/\\.html$/, '') || 'index';
 navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
   if (pageName(link.pathname) === pageName(location.pathname)) link.setAttribute('aria-current', 'page');
@@ -93,7 +79,7 @@ if (researchQuery) {
   const status = document.querySelector('#research-status');
 
   function filterResearch() {
-    const words = researchQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const words = researchQuery.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
     const matches = new Set();
     for (const { section, details, topic, entries } of groups) {
       let hasMatch = false;
