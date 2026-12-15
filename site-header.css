@@ -30,3 +30,5 @@
  .site-header .icon-link,.site-header .header-icon{width:23px!important}
  .site-header .icon-link svg,.site-header .header-icon svg{width:18px!important;height:18px!important}
 }
+/* Keep the wordmark in the shared three-column header grid on account pages too. */
+.site-header .brand,.site-header .nav-logo{position:static!important;left:auto!important;transform:none!important}
