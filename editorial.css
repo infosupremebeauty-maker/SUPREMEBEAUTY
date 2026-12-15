@@ -977,3 +977,38 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     border-color: #5b463e;
   }
 }
+
+
+/* Desktop homepage header contrast correction — intentionally leaves hero photography untouched. */
+@media (min-width: 981px) {
+  .home-page .topbar.home-topbar {
+    background: #fffaf4;
+    border-bottom: 1px solid #b99b8c;
+  }
+  .home-page .home-topbar .nav-links,
+  .home-page .home-topbar .nav-links a {
+    color: #21120e;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-shadow: none;
+  }
+  .home-page .home-topbar .nav-links a::after {
+    background: #754638;
+    height: 2px;
+  }
+  .home-page .home-topbar .nav-logo {
+    color: #21120e;
+    font-size: clamp(28px, 2.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-shadow: none;
+  }
+  .home-page .home-topbar .header-icon {
+    color: #21120e;
+  }
+  .home-page .home-topbar .header-icon svg {
+    stroke: #21120e;
+    stroke-width: 1.7;
+  }
+}
