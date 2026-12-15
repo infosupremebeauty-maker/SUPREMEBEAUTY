@@ -1033,3 +1033,63 @@ article.article { max-width: 920px; padding-block: 38px 85px; }
     object-position: center 45%;
   }
 }
+
+
+/* Responsive navigation: keep the full desktop links visible on compact desktop windows. */
+@media (min-width: 761px) and (max-width: 980px) {
+  .topbar .mobile-menu { display: none !important; }
+  .topbar .nav-links {
+    display: flex !important;
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(12px, 1.8vw, 22px);
+  }
+  .topbar .nav-links a { width: auto; padding: 12px 0; font-size: .82rem; }
+  .topbar .nav-links a::after { bottom: 6px; }
+  .home-page .topbar.home-topbar {
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    height: 78px;
+    padding: 0 clamp(16px, 2.4vw, 30px);
+  }
+  .home-page .home-topbar .mobile-menu { display: none !important; }
+  .home-page .home-topbar .nav-links {
+    display: flex !important;
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    flex-direction: row;
+    gap: clamp(12px, 1.8vw, 22px);
+  }
+  .home-page .home-topbar .nav-links a { width: auto; padding: 12px 0; font-size: 12px; }
+  .home-page .home-topbar .nav-logo { font-size: clamp(20px, 2.4vw, 27px); letter-spacing: .1em; }
+  .home-page .home-topbar .header-actions { gap: clamp(7px, 1.2vw, 12px); }
+}
+
+/* The homepage header and its compact dropdown stay light, so keep navigation ink-dark in either page theme. */
+.home-page .home-topbar .nav-links,
+.home-page .home-topbar .nav-links a { color: #21120e !important; }
+.home-page .home-topbar .mobile-menu span { background: #21120e; }
+
+/* Use the clean monogram in the About header rather than the oversized transparent logo canvas. */
+.nav-logo img { width: 42px; height: 42px; object-fit: contain; }
+.nav-logo span { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .home-page .home-topbar .nav-links {
+    background: #fbf5ed;
+    border-color: #ddc9bd;
+  }
+  .home-page .home-topbar .nav-links,
+  .home-page .home-topbar .nav-links a { color: #21120e !important; }
+}
