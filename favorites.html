@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your saved styles and favorites from Supreme Beauty.">
+<title>Your Favorites | Supreme Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171412;--brown:#34231d;--cream:#fbf6ef;--beige:#f0e5d9;--sand:#e3d2c3;--muted:#786c64;--line:#e4d9cf;--paper:#fffdf9;--accent:#a58076;--serif:"Playfair Display",Georgia,serif;--wordmark:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:400 14px/1.65 Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button{-webkit-tap-highlight-color:transparent;font:inherit}.announcement-bar{min-height:34px;display:flex;align-items:center;justify-content:center;padding:7px 16px;background:var(--brown);color:#fff8f0;font-size:10px;font-weight:600;letter-spacing:.16em;text-align:center;text-transform:uppercase}
+.topbar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;height:78px;padding:0 clamp(20px,5vw,76px);background:rgba(251,246,239,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.5vw,38px);font-size:12px;font-weight:500}.nav-links a{position:relative;padding:12px 0}.nav-links a:after{content:"";position:absolute;left:0;bottom:6px;width:0;height:1px;background:var(--accent);transition:width .2s}.nav-links a:hover:after,.nav-links a[aria-current=page]:after{width:100%}
+.brand{justify-self:center;font:500 clamp(25px,2.3vw,34px)/1 var(--wordmark);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}.header-actions{justify-self:end;display:flex;align-items:center;gap:20px}.icon-link{width:22px;height:22px;display:grid;place-items:center}.icon-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.icon-link.active{color:var(--accent)}
+main{width:min(1240px,100%);margin:0 auto;padding:clamp(44px,6vw,78px) clamp(22px,5vw,68px) 30px}.intro{text-align:center;margin-bottom:38px}.eyebrow{margin:0 0 10px;color:var(--accent);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}.intro h1{margin:0;font:500 clamp(42px,5vw,66px)/1.05 var(--serif);letter-spacing:-.04em}.intro p{margin:12px 0 0;color:var(--muted);font-size:13px}
+.favorites-panel{min-height:260px;padding:clamp(25px,4vw,42px);background:var(--paper);border:1px solid var(--line)}.status-line{margin:0 0 22px;color:var(--muted);font-size:11px;text-align:right}.empty-state{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.empty-heart{margin-bottom:10px;color:var(--accent);font:400 42px/1 var(--serif)}.empty-state h2{margin:0;font:500 29px/1.2 var(--serif)}.empty-state p{max-width:430px;margin:10px 0 22px;color:var(--muted);font-size:12px}.shop-link,.signin a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;background:var(--brown);color:#fff8f0;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.favorite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.favorite-card{position:relative;min-width:0;padding:14px;background:#fff;border:1px solid var(--line)}.favorite-art{display:grid;place-items:center;aspect-ratio:4/5;background:linear-gradient(145deg,#eadbd0,#f8f1e9);color:#8a7062;font:500 42px var(--serif)}.favorite-info{padding:15px 2px 4px}.favorite-info small{color:var(--accent);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.favorite-info h2{margin:4px 0 12px;font:500 22px/1.2 var(--serif)}.remove-favorite{border:0;background:none;padding:0;color:var(--muted);font-size:10px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.signin{margin:clamp(55px,8vw,90px) 0 0;padding:clamp(35px,5vw,62px) 22px;background:var(--beige);text-align:center}.signin .eyebrow{margin-bottom:8px}.signin h2{margin:0;font:500 clamp(30px,4vw,43px)/1.15 var(--serif)}.signin p{max-width:520px;margin:10px auto 22px;color:var(--muted);font-size:12px}.signin a{min-width:150px}.footer{display:flex;justify-content:space-between;gap:20px;padding:28px clamp(22px,5vw,68px);border-top:1px solid var(--line);color:var(--muted);font-size:10px}.footer strong{font:500 20px var(--wordmark);letter-spacing:.13em;color:var(--ink);text-transform:uppercase}
+@media(max-width:760px){.favorite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{height:70px;padding:0 20px}.nav-links{gap:13px;font-size:11px}.header-actions{gap:13px}}
+@media(max-width:560px){.announcement-bar{font-size:9px;letter-spacing:.12em}.topbar{grid-template-columns:1fr auto 1fr;height:66px;padding:0 17px}.nav-links{gap:0}.nav-links a:not(:first-child){display:none}.nav-links a:first-child{font-size:0;width:22px;height:22px}.nav-links a:first-child:before{content:"";display:block;width:17px;height:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:4px}.brand{font-size:21px;letter-spacing:.13em}.header-actions{gap:11px}.icon-link:first-child{display:none}main{padding:38px 18px 25px}.intro{margin-bottom:26px}.intro h1{font-size:43px}.favorites-panel{padding:18px}.favorite-grid{grid-template-columns:1fr 1fr;gap:12px}.favorite-card{padding:9px}.favorite-info h2{font-size:18px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="announcement-bar">Free shipping on orders over $200</div>
+<header class="topbar">
+<nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a></nav>
+<a class="brand" href="index.html" aria-label="Supreme Beauty home">Supreme Beauty</a>
+<div class="header-actions" aria-label="Account and shopping shortcuts">
+<a class="icon-link" href="#" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.6 3.3-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></a>
+<a class="icon-link active" href="favorites.html" aria-label="Favorites"><svg viewBox="0 0 24 24"><path d="M20.5 8.8c0 4.1-8.5 10-8.5 10s-8.5-5.9-8.5-10A4.5 4.5 0 0 1 12 6.1a4.5 4.5 0 0 1 8.5 2.7Z"/></svg></a>
+<a class="icon-link" href="basket.html" aria-label="Shopping basket"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
+</div>
+</header>
+<main>
+<section class="intro"><p class="eyebrow">The Supreme Beauty Edit</p><h1>Your favorites.</h1><p>Keep the styles you love, all in one place.</p></section>
+<section class="favorites-panel" aria-label="Saved favorites">
+<p class="status-line" id="count" role="status" aria-live="polite">0 saved items</p>
+<div class="empty-state" id="empty-state"><div class="empty-heart" aria-hidden="true">♡</div><h2>Your list is waiting.</h2><p>When something catches your eye, tap the heart to save it here. Your favorites will be waiting whenever you return to this page.</p><a class="shop-link" href="shop.html">Explore the shop</a></div>
+<div class="favorite-grid" id="favorite-grid" hidden></div>
+</section>
+<section class="signin"><p class="eyebrow">Keep what you love</p><h2>Don't lose your favorites.</h2><p>Sign in to keep your saved styles connected to your account and access them across your devices.</p><a href="#">Sign in</a></section>
+</main>
+<footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span></footer>
+<script src="favorites.js"></script>
+</body>
+</html>
