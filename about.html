@@ -3,442 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eee9e1">
-  <meta name="description" content="Discover Supreme Beauty, where thoughtful discovery and an elevated beauty experience come together.">
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="description" content="Get to know Supreme Beauty and the thoughtful experience behind every discovery.">
   <title>About | Supreme Beauty</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="editorial.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial.css">
   <style>
-    :root {
-      --bg: #eee9e1;
-      --paper: #f8f5f0;
-      --sand: #e3d9cd;
-      --rose: #d9c7bb;
-      --ink: #28231f;
-      --muted: #756b61;
-      --line: #d5cabe;
-      --serif: "Cormorant Garamond", Georgia, serif;
-      --sans: "Jost", Arial, sans-serif;
+    body.about-page { background:#f7f3ed; color:#30231e; }
+    .about-page .announcement-bar { position:relative; z-index:60; }
+    .about-page .about-hero {
+      padding:clamp(150px,17vw,220px) clamp(24px,8vw,120px) clamp(82px,10vw,132px);
+      background:#eee7dd;
+      display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(35px,8vw,120px);
+      align-items:end;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 300 16px/1.65 var(--sans);
-      -webkit-font-smoothing: antialiased;
+    .about-eyebrow { margin:0 0 24px; color:#98786a; font-size:10px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; }
+    .about-hero h1 { max-width:720px; margin:0; font:500 clamp(58px,8.2vw,118px)/.91 'Playfair Display',Georgia,serif; letter-spacing:-.065em; }
+    .about-hero h1 em { font-weight:400; }
+    .about-hero-aside { max-width:360px; padding:0 0 8px 25px; border-left:1px solid #cdbdb0; }
+    .about-hero-aside p { margin:0; color:#71645c; font-size:15px; line-height:1.9; }
+    .about-intro { width:min(850px,calc(100% - 48px)); margin:0 auto; padding:clamp(80px,10vw,132px) 0; text-align:center; }
+    .about-intro h2,.about-story h2,.about-pillars-heading h2,.about-closing h2 {
+      margin:0; font:500 clamp(38px,5.3vw,68px)/1.04 'Playfair Display',Georgia,serif; letter-spacing:-.045em;
     }
-    a { color: inherit; }
-    .announcement {
-      padding: 8px 16px;
-      background: var(--ink);
-      color: var(--paper);
-      text-align: center;
-      font-size: .66rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .header {
-      min-height: 78px;
-      padding: 17px clamp(20px, 5vw, 72px);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 24px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-    .logo {
-      text-decoration: none;
-      font: 500 1.22rem/1 var(--serif);
-      letter-spacing: .16em;
-      white-space: nowrap;
-    }
-    nav { display: flex; justify-content: center; gap: 38px; }
-    nav a, .utilities a {
-      text-decoration: none;
-      font-size: .72rem;
-      font-weight: 400;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    nav a { padding: 8px 0; }
-    nav a.active { border-bottom: 1px solid var(--ink); }
-    .utilities { display: flex; justify-content: flex-end; gap: 20px; }
-    .utilities a { font-size: .65rem; letter-spacing: .08em; }
-
-    .hero {
-      min-height: 570px;
-      display: grid;
-      grid-template-columns: 1.02fr .98fr;
-      background: var(--sand);
-    }
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 80px clamp(30px, 8vw, 118px);
-    }
-    .eyebrow {
-      margin: 0 0 20px;
-      font-size: .67rem;
-      font-weight: 500;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    h1 {
-      max-width: 570px;
-      margin: 0;
-      font: 500 clamp(4rem, 7.2vw, 7rem)/.86 var(--serif);
-      letter-spacing: -.035em;
-    }
-    .hero-copy p:not(.eyebrow) {
-      max-width: 390px;
-      margin: 26px 0 0;
-      color: var(--muted);
-      font-size: .98rem;
-    }
-    .hero-art {
-      position: relative;
-      min-height: 570px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 57% 37%, rgba(248,245,240,.94) 0 13%, transparent 13.5%),
-        radial-gradient(ellipse at 58% 60%, rgba(174,145,124,.42) 0 22%, transparent 22.5%),
-        linear-gradient(145deg, #d6c2b4 0%, #eadfd5 47%, #c9b5a5 100%);
-    }
-    .hero-art:before {
-      content: "";
-      position: absolute;
-      width: 54%;
-      height: 86%;
-      left: 23%;
-      bottom: -17%;
-      border-radius: 48% 48% 8% 8%;
-      background: linear-gradient(155deg, #b89d89, #8e7564 70%);
-      transform: rotate(-7deg);
-      opacity: .74;
-    }
-    .hero-art:after {
-      content: "SUPREME BEAUTY";
-      position: absolute;
-      right: 7%;
-      bottom: 7%;
-      color: rgba(40,35,31,.62);
-      font: 500 .65rem var(--sans);
-      letter-spacing: .24em;
-      writing-mode: vertical-rl;
-    }
-    .art-orbit {
-      position: absolute;
-      width: 58%;
-      aspect-ratio: 1;
-      top: 11%;
-      left: 20%;
-      border: 1px solid rgba(248,245,240,.7);
-      border-radius: 50%;
-    }
-    .art-caption {
-      position: absolute;
-      left: 8%;
-      top: 8%;
-      z-index: 1;
-      color: rgba(40,35,31,.68);
-      font: italic 500 1.5rem var(--serif);
-    }
-    .content {
-      width: min(1160px, calc(100% - 52px));
-      margin: auto;
-    }
-    .philosophy {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: clamp(35px, 8vw, 120px);
-      padding: 112px 0 105px;
-      border-bottom: 1px solid var(--line);
-    }
-    .side-label {
-      padding-top: 10px;
-      color: var(--muted);
-      font-size: .68rem;
-      font-weight: 500;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    h2 {
-      margin: 0 0 20px;
-      font: 500 clamp(2.8rem, 5vw, 4.7rem)/.94 var(--serif);
-      letter-spacing: -.02em;
-    }
-    .philosophy-copy p {
-      max-width: 650px;
-      margin: 0 0 15px;
-      color: var(--muted);
-    }
-    .philosophy-copy .lead {
-      color: var(--ink);
-      font-size: 1.14rem;
-    }
-
-    .pillars { padding: 104px 0 112px; }
-    .pillars-top {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-bottom: 44px;
-    }
-    .pillars-top h2 { max-width: 560px; margin: 0; }
-    .pillars-top p {
-      max-width: 300px;
-      margin: 0 0 5px;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-    .pillar-list { border-top: 1px solid var(--line); }
-    .pillar {
-      display: grid;
-      grid-template-columns: 90px minmax(210px, .8fr) 1.2fr;
-      gap: 28px;
-      align-items: start;
-      padding: 34px 8px 38px;
-      border-bottom: 1px solid var(--line);
-    }
-    .pillar-number {
-      color: #9b806c;
-      font: 500 1.7rem var(--serif);
-    }
-    .pillar h3 {
-      margin: 0;
-      font: 500 clamp(1.8rem, 3vw, 2.5rem)/1 var(--serif);
-    }
-    .pillar p {
-      max-width: 490px;
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: .94rem;
-    }
-
-    .story-band {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--paper);
-    }
-    .story-visual {
-      min-height: 510px;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 52% 34%, #f5eee6 0 12%, transparent 12.5%),
-        radial-gradient(ellipse at 50% 55%, #c2a996 0 24%, transparent 24.5%),
-        linear-gradient(145deg, #d7c6b8, #eee4da 52%, #c4ad9d);
-    }
-    .story-visual:before {
-      content: "";
-      position: absolute;
-      width: 58%;
-      height: 76%;
-      left: 22%;
-      bottom: -22%;
-      border-radius: 48% 48% 0 0;
-      background: linear-gradient(140deg, #9c8270, #d0b9a7);
-      transform: rotate(5deg);
-    }
-    .story-visual:after {
-      content: "BEAUTY IS PERSONAL";
-      position: absolute;
-      left: 9%;
-      bottom: 9%;
-      font-size: .64rem;
-      letter-spacing: .2em;
-      color: rgba(40,35,31,.7);
-    }
-    .story-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(40px, 7vw, 92px);
-    }
-    .story-copy h2 { font-size: clamp(2.8rem, 4.4vw, 4.3rem); }
-    .story-copy p:not(.eyebrow) {
-      max-width: 500px;
-      color: var(--muted);
-      margin: 0 0 15px;
-    }
-    .closing {
-      padding: 112px 20px 100px;
-      text-align: center;
-    }
-    .closing .eyebrow { margin-bottom: 18px; }
-    .closing h2 {
-      max-width: 760px;
-      margin: 0 auto 18px;
-      font-size: clamp(3.2rem, 6vw, 5.7rem);
-    }
-    .closing p {
-      max-width: 460px;
-      margin: 0 auto 30px;
-      color: var(--muted);
-    }
-    .shop-button {
-      display: inline-block;
-      padding: 15px 37px;
-      background: var(--ink);
-      color: var(--paper);
-      text-decoration: none;
-      font-size: .7rem;
-      font-weight: 400;
-      letter-spacing: .19em;
-      text-transform: uppercase;
-      transition: background .2s ease;
-    }
-    .shop-button:hover { background: #51453b; }
-    footer {
-      padding: 25px;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      color: var(--muted);
-      font-size: .67rem;
-      letter-spacing: .15em;
-    }
-
-    @media (max-width: 780px) {
-      .header {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 15px;
-        padding: 18px 15px;
-      }
-      nav { gap: 30px; }
-      .utilities { display: none; }
-      .hero { grid-template-columns: 1fr; }
-      .hero-copy { padding: 78px 28px 64px; }
-      .hero-art { min-height: 390px; }
-      .philosophy { grid-template-columns: 1fr; gap: 22px; padding: 76px 0; }
-      .pillars { padding: 76px 0; }
-      .pillars-top { display: block; }
-      .pillars-top p { margin-top: 17px; }
-      .pillar { grid-template-columns: 42px 1fr; gap: 12px 18px; padding: 27px 0 30px; }
-      .pillar p { grid-column: 2; }
-      .story-band { grid-template-columns: 1fr; }
-      .story-visual { min-height: 350px; }
-      .story-copy { padding: 55px 28px 65px; }
-      .closing { padding: 82px 20px 72px; }
-    }
-    @media (max-width: 390px) {
-      .content { width: calc(100% - 36px); }
-      h1 { font-size: 3.7rem; }
-      nav { gap: 24px; }
-    }
-  
-    body.dark {
-      --bg: #211916;
-      --paper: #2b201c;
-      --sand: #30241f;
-      --rose: #5b463e;
-      --ink: #fbede1;
-      --muted: #d9c3b6;
-      --line: #5b463e;
-    }
-    body.dark .hero-art, body.dark .story-visual {
-      filter: brightness(.78);
+    .about-intro p:last-child { max-width:670px; margin:25px auto 0; color:#71645c; font-size:16px; line-height:1.9; }
+    .about-pillars { padding:clamp(76px,9vw,112px) clamp(24px,8vw,120px); background:#eee7dd; }
+    .about-pillars-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:48px; }
+    .about-pillars-heading h2 { max-width:550px; }
+    .about-pillars-heading > p { max-width:280px; margin:0 0 5px; color:#71645c; font-size:13px; line-height:1.8; }
+    .about-pillar { display:grid; grid-template-columns:70px minmax(220px,.85fr) 1.15fr; gap:28px; align-items:start; padding:30px 0 34px; border-top:1px solid #d7cbbf; }
+    .about-pillar:last-child { border-bottom:1px solid #d7cbbf; }
+    .about-pillar-number { color:#98786a; font:500 23px 'Playfair Display',Georgia,serif; }
+    .about-pillar h3 { margin:0; font:500 clamp(25px,3vw,36px)/1.1 'Playfair Display',Georgia,serif; }
+    .about-pillar p { max-width:470px; margin:2px 0 0; color:#71645c; font-size:14px; line-height:1.9; }
+    .about-story { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(40px,9vw,130px); padding:clamp(82px,10vw,132px) clamp(24px,8vw,120px); }
+    .about-story-heading { max-width:440px; }
+    .about-story-copy { max-width:620px; }
+    .about-story-copy p { margin:0 0 18px; color:#71645c; font-size:15px; line-height:1.95; }
+    .about-story-copy p:first-child { color:#30231e; font-size:18px; }
+    .about-closing { padding:clamp(82px,10vw,130px) 24px; text-align:center; background:#e8ded3; }
+    .about-closing h2 { max-width:760px; margin:0 auto; }
+    .about-closing > p:not(.about-eyebrow) { max-width:470px; margin:22px auto 28px; color:#71645c; font-size:14px; line-height:1.9; }
+    .about-closing .btn { min-width:190px; }
+    .about-page .footer { background:#f7f3ed; }
+    @media(max-width:760px) {
+      .about-page .about-hero { grid-template-columns:1fr; gap:30px; padding-top:145px; }
+      .about-hero-aside { margin-left:4px; }
+      .about-intro { padding:76px 0; }
+      .about-pillars-heading { display:block; margin-bottom:30px; }
+      .about-pillars-heading > p { margin-top:18px; }
+      .about-pillar { grid-template-columns:38px 1fr; gap:10px 16px; padding:25px 0 28px; }
+      .about-pillar p { grid-column:2; }
+      .about-story { grid-template-columns:1fr; gap:28px; padding-top:76px; padding-bottom:76px; }
+      .about-closing { padding:78px 22px; }
     }
   </style>
 </head>
 <body class="about-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="announcement-bar">Free shipping on orders over $200</div>
-
   <header class="topbar home-topbar">
-  <button class="mobile-menu" type="button" aria-label="Open menu" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
-  <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
-    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html" aria-current="page">About</a>
-    <button class="theme-toggle" type="button">Dark</button>
-  </nav>
-  <a href="index.html" class="nav-logo" aria-label="Supreme Beauty home"><span>Supreme Beauty</span></a>
-  <div class="header-actions" aria-label="Account and shopping shortcuts">
-    <button class="header-icon" type="button" aria-label="Account placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.6 3.3-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></button>
-    <a class="header-icon" href="favorites.html" aria-label="View favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 4.1-8.5 10-8.5 10s-8.5-5.9-8.5-10A4.5 4.5 0 0 1 12 6.1a4.5 4.5 0 0 1 8.5 2.7Z"/></svg></a>
-    <a class="header-icon basket-icon" href="basket.html" aria-label="View shopping basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
-  </div>
-</header>
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">A more considered beauty experience</p>
-      <h1 id="hero-title">Beauty You Deserve.</h1>
-      <p>Thoughtful finds, fresh discoveries, and an experience that makes every step feel special.</p>
+    <button class="mobile-menu" type="button" aria-label="Open menu" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html" aria-current="page">About</a>
+    </nav>
+    <a href="index.html" class="nav-logo" aria-label="Supreme Beauty home"><span>Supreme Beauty</span></a>
+    <div class="header-actions" aria-label="Account and shopping shortcuts">
+      <button class="header-icon" type="button" aria-label="Account placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.6 3.3-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></button>
+      <a class="header-icon" href="favorites.html" aria-label="View favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 4.1-8.5 10-8.5 10s-8.5-5.9-8.5-10A4.5 4.5 0 0 1 12 6.1a4.5 4.5 0 0 1 8.5 2.7Z"/></svg></a>
+      <a class="header-icon basket-icon" href="basket.html" aria-label="View shopping basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
     </div>
-    <div class="hero-art" role="img" aria-label="Abstract warm neutral editorial beauty artwork">
-      <span class="art-caption">Feel good in your beauty.</span>
-      <span class="art-orbit"></span>
-    </div>
-  </section>
-
-  <main id="main-content" class="content" tabindex="-1">
-    <section class="philosophy">
-      <p class="side-label">The Supreme Beauty point of view</p>
-      <div class="philosophy-copy">
-        <h2>Beauty should feel good at every step.</h2>
-        <p class="lead">We believe the experience of beauty deserves just as much thought as the products themselves.</p>
-        <p>Finding something new, choosing what belongs in your routine, and getting the support you need should feel easy, welcoming, and worth coming back to.</p>
-        <p>That is the feeling we want Supreme Beauty to bring to every part of your journey.</p>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="about-hero">
+      <div>
+        <p class="about-eyebrow">A more considered beauty experience</p>
+        <h1>Beauty You <em>Deserve.</em></h1>
+      </div>
+      <div class="about-hero-aside">
+        <p>Thoughtful finds, fresh discoveries, and an experience that makes every step feel special.</p>
       </div>
     </section>
-
-    <section class="pillars">
-      <div class="pillars-top">
-        <div>
-          <p class="eyebrow">What matters to us</p>
-          <h2>Our approach to beauty.</h2>
-        </div>
+    <section class="about-intro">
+      <p class="about-eyebrow">The Supreme Beauty point of view</p>
+      <h2>Beauty should feel good at every step.</h2>
+      <p>We believe the experience of beauty deserves just as much thought as the products themselves. Finding something new, choosing what belongs in your routine, and getting the support you need should feel easy, welcoming, and worth coming back to.</p>
+    </section>
+    <section class="about-pillars">
+      <div class="about-pillars-heading">
+        <div><p class="about-eyebrow">What matters to us</p><h2>Our approach to beauty.</h2></div>
         <p>Three guiding ideas shape what we offer and the experience we create around it.</p>
       </div>
-      <div class="pillar-list">
-        <article class="pillar">
-          <span class="pillar-number">01</span>
-          <h3>Effortless Access</h3>
-          <p>Beauty should fit into your life. We bring a considered assortment together in one place, making it easier to explore, compare, and find what feels right for you.</p>
-        </article>
-        <article class="pillar">
-          <span class="pillar-number">02</span>
-          <h3>Research &amp; Discovery</h3>
-          <p>Beauty is always evolving. We stay curious, exploring new ideas and products while sharing thoughtful insight into the routines and practices already part of our lives.</p>
-        </article>
-        <article class="pillar">
-          <span class="pillar-number">03</span>
-          <h3>Confidence in Every Choice</h3>
-          <p>It is about more than what is in the package. It means care in the details, clear communication, and a team that listens and wants to make things right.</p>
-        </article>
-      </div>
+      <div class="about-pillar"><span class="about-pillar-number">01</span><h3>Effortless Access</h3><p>Beauty should fit into your life. We bring a considered assortment together in one place, making it easier to explore, compare, and find what feels right for you.</p></div>
+      <div class="about-pillar"><span class="about-pillar-number">02</span><h3>Research &amp; Discovery</h3><p>Beauty is always evolving. We stay curious, exploring new ideas and products while sharing thoughtful insight into the routines and practices already part of our lives.</p></div>
+      <div class="about-pillar"><span class="about-pillar-number">03</span><h3>Confidence in Every Choice</h3><p>It is about more than what is in the package. It means care in the details, clear communication, and a team that listens and wants to make things right.</p></div>
     </section>
-
-    <section class="story-band">
-      <div class="story-visual" role="img" aria-label="Abstract warm neutral editorial artwork"></div>
-      <div class="story-copy">
-        <p class="eyebrow">Our story</p>
-        <h2>Made with you in mind.</h2>
+    <section class="about-story">
+      <div class="about-story-heading"><p class="about-eyebrow">Our story</p><h2>Made with you in mind.</h2></div>
+      <div class="about-story-copy">
         <p>Supreme Beauty began with a simple realization: the beauty industry can sometimes lose sight of the everyday person behind the purchase.</p>
         <p>We wanted to create a place that brings that person back to the center. A place to discover products, explore new ideas, and find what feels right for you without losing the joy of the experience.</p>
         <p>From the first visit to checkout, and every conversation in between, we want you to feel welcomed, heard, and valued. Because the way you experience a brand should feel just as thoughtful as what it offers.</p>
       </div>
     </section>
-
-    <section class="closing">
-      <p class="eyebrow">Your Experience, Elevated</p>
+    <section class="about-closing">
+      <p class="about-eyebrow">Your Experience, Elevated</p>
       <h2>Discover beauty on your terms.</h2>
       <p>Explore a collection designed to make finding your next favorite feel a little more effortless.</p>
-      <a class="shop-button" href="shop.html">Shop Supreme Beauty</a>
+      <a class="btn btn-dark" href="shop.html">Shop Supreme Beauty</a>
     </section>
   </main>
-
   <footer class="footer"><img src="SBlogo.PNG" alt="Supreme Beauty Logo"><div><p>© 2026 Supreme Beauty.</p></div></footer>
-<script src="script.js"></script><script src="favorites.js"></script><script src="chatbot.js" defer></script>
+  <script src="script.js"></script><script src="favorites.js"></script><script src="chatbot.js" defer></script>
 </body>
 </html>
