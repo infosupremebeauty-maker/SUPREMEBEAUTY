@@ -20,18 +20,22 @@ main{width:min(1240px,100%);margin:0 auto;padding:clamp(44px,6vw,78px) clamp(22p
 @media(max-width:760px){.favorite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{height:70px;padding:0 20px}.nav-links{gap:13px;font-size:11px}.header-actions{gap:13px}}
 @media(max-width:560px){.announcement-bar{font-size:9px;letter-spacing:.12em}.topbar{grid-template-columns:1fr auto 1fr;height:66px;padding:0 17px}.nav-links{gap:0}.nav-links a:not(:first-child){display:none}.nav-links a:first-child{font-size:0;width:22px;height:22px}.nav-links a:first-child:before{content:"";display:block;width:17px;height:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:4px}.brand{font-size:21px;letter-spacing:.13em}.header-actions{gap:11px}main{padding:38px 18px 25px}.intro{margin-bottom:26px}.intro h1{font-size:43px}.favorites-panel{padding:18px}.favorite-grid{grid-template-columns:1fr 1fr;gap:12px}.favorite-card{padding:9px}.favorite-info h2{font-size:18px}.footer{flex-direction:column}}
 </style>
+<link rel="stylesheet" href="site-header.css">
 </head>
 <body>
 <div class="announcement-bar">Free shipping on orders over $200</div>
-<header class="topbar">
-<nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a></nav>
-<a class="brand" href="index.html" aria-label="Supreme Beauty home">Supreme Beauty</a>
-<div class="header-actions" aria-label="Account and shopping shortcuts">
-<a class="icon-link" href="account.html" aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.6 3.3-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></a>
-<a class="icon-link active" href="favorites.html" aria-label="Favorites"><svg viewBox="0 0 24 24"><path d="M20.5 8.8c0 4.1-8.5 10-8.5 10s-8.5-5.9-8.5-10A4.5 4.5 0 0 1 12 6.1a4.5 4.5 0 0 1 8.5 2.7Z"/></svg></a>
-<a class="icon-link" href="basket.html" aria-label="Shopping basket"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
-</div>
-</header>
+<header class="topbar site-header">
+  <button class="mobile-menu" type="button" aria-label="Open menu" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a href="index.html" class="brand nav-logo" aria-label="Supreme Beauty home">Supreme Beauty</a>
+  <div class="header-actions" aria-label="Account and shopping shortcuts">
+   <a class="icon-link" href="account.html" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.6 3.3-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></a>
+   <a class="icon-link active" href="favorites.html" aria-label="Favorites" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 4.1-8.5 10-8.5 10s-8.5-5.9-8.5-10A4.5 4.5 0 0 1 12 6.1a4.5 4.5 0 0 1 8.5 2.7Z"/></svg></a>
+   <a class="icon-link" href="basket.html" aria-label="Shopping basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a>
+  </div>
+  <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+   <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a>
+  </nav>
+ </header>
 <main>
 <section class="intro"><p class="eyebrow">The Supreme Beauty Edit</p><h1>Your favorites.</h1><p>Keep the styles you love, all in one place.</p></section>
 <section class="favorites-panel" aria-label="Saved favorites">
@@ -43,5 +47,8 @@ main{width:min(1240px,100%);margin:0 auto;padding:clamp(44px,6vw,78px) clamp(22p
 </main>
 <footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span></footer>
 <script src="favorites.js"></script>
+<script>
+(()=>{const button=document.querySelector('.site-header .mobile-menu');const menu=document.querySelector('.site-header .nav-links');if(!button||!menu)return;button.addEventListener('click',()=>{const open=menu.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('click',e=>{if(!e.target.closest('.site-header')){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}})})();
+</script>
 </body>
 </html>
