@@ -149,65 +149,44 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
         <div class="check-group">
           <label class="check show-password"><input type="checkbox" id="show"> <span>Show password</span></label>
           <label class="check"><input type="checkbox" name="marketing"> <span>Email me new arrivals and offers <span class="password-hint">(optional)</span></span></label>
-          <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="#" class="policy-link">Terms &amp; Conditions</a> and <a href="#" class="policy-link">Privacy Policy</a>.</span></label>
+          <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="terms.html">Terms &amp; Conditions</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
         </div>
         <button class="primary" type="submit">Create account</button>
       </form>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="policy-note">Account creation is a preview only. Your information is not sent or stored.</p>
+      
       <p class="view-switch">Already have an account? <button type="button" class="switch" data-go="signin">Sign in</button></p>
+    </section>
+    <section class="account-card" id="resetView" aria-labelledby="reset-title" hidden>
+      <h2 id="reset-title">Reset your password.</h2>
+      <p class="account-subtitle">Choose a new password for your Supreme Beauty account.</p>
+      <form id="resetPassword" class="form-fields">
+        <label class="field">New password
+          <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a new password" required>
+          <span class="password-hint">Use at least 8 characters.</span>
+        </label>
+        <label class="field">Confirm new password
+          <input id="newPasswordConfirm" name="newPasswordConfirm" type="password" autocomplete="new-password" placeholder="Re-enter your new password" required>
+        </label>
+        <button class="primary" type="submit">Update password</button>
+      </form>
+      <p class="status" id="resetStatus" role="status" aria-live="polite"></p>
+      <p class="view-switch">Remembered your password? <button type="button" class="switch" data-go="signin">Return to sign in</button></p>
+    </section>
+    <section class="account-card" id="signedInView" aria-labelledby="accountGreeting" hidden>
+      <h2 id="accountGreeting">You're signed in.</h2>
+      <p class="account-subtitle" id="accountEmail"></p>
+      <p class="account-subtitle">Your Supreme Beauty account is ready. Your saved favorites will be connected next.</p>
+      <button class="primary" id="signout" type="button">Sign out</button>
+      <p class="status" id="accountStatus" role="status" aria-live="polite"></p>
     </section>
   </div>
 </main>
 <footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span></footer>
 <script src="script.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const password = $("password");
-const confirmPassword = $("confirm");
-function validatePasswordMatch(){
-  if(!password || !confirmPassword) return;
-  confirmPassword.setCustomValidity(confirmPassword.value === password.value ? "" : "Passwords do not match.");
-}
-password?.addEventListener("input", validatePasswordMatch);
-confirmPassword?.addEventListener("input", validatePasswordMatch);
-$("show").addEventListener("change", event => {
-  const type = event.target.checked ? "text" : "password";
-  password.type = type;
-  confirmPassword.type = type;
-});
-$("signup").addEventListener("submit", event => {
-  event.preventDefault();
-  validatePasswordMatch();
-  if(!$("signup").reportValidity()) return;
-  $("status").textContent = "Preview only — account creation is not connected yet. Your details have not been sent or saved.";
-});
-$("login").addEventListener("submit", event => {
-  event.preventDefault();
-  $("loginStatus").textContent = "Preview only — sign-in is not connected yet. Your details have not been sent or saved.";
-});
-$("forgot-password").addEventListener("click", () => {
-  $("loginStatus").textContent = "Password recovery will be available when accounts are connected.";
-});
-document.querySelectorAll(".policy-link").forEach(link => link.addEventListener("click", event => {
-  event.preventDefault();
-  $("status").textContent = "Our policy pages will be available before account creation is activated.";
-}));
-function showView(){
-  const creating = location.hash === "#create-account";
-  $("signupView").hidden = !creating;
-  $("signinView").hidden = creating;
-  document.title = (creating ? "Create Account" : "Sign In") + " | Supreme Beauty";
-  if(creating) $("signup-title").focus?.();
-}
-document.querySelectorAll(".switch").forEach(button => button.addEventListener("click", () => {
-  location.hash = button.dataset.go === "create-account" ? "create-account" : "signin";
-  $("loginStatus").textContent = "";
-  $("status").textContent = "";
-}));
-addEventListener("hashchange", showView);
-showView();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="supabase-client.js"></script>
+<script src="account-auth.js"></script>
 <script>
 (()=>{const button=document.querySelector('.site-header .mobile-menu');const menu=document.querySelector('.site-header .nav-links');if(!button||!menu)return;button.addEventListener('click',()=>{const open=menu.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('click',e=>{if(!e.target.closest('.site-header')){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}})})();
 </script>
