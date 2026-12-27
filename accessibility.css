@@ -8,3 +8,7 @@
 .waitlist-consent{display:flex;align-items:flex-start;gap:10px;color:var(--text,#171412);font-size:12px;line-height:1.55}
 .waitlist-consent input{width:18px;min-width:18px;height:18px;min-height:18px;margin-top:2px;accent-color:#34231d}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Keep small editorial labels readable against the light neutral palette. */
+body:not(.dark) .kicker,body:not(.dark) .eyebrow,body:not(.dark) .micro,body:not(.dark) .product-type,body:not(.dark) .card-category,body:not(.dark) .form-message{color:#60483f}
+.footer .micro,.legal-links a{color:#49352d}
