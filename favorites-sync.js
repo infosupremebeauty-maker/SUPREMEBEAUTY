@@ -2,6 +2,7 @@
    Guest favorites remain available locally. Row access is enforced by Supabase RLS. */
 (() => {
   const KEY = "supremeBeautyFavorites";
+  const OWNER_KEY = "supremeBeautyFavoritesOwner";
   const client = () => window.supabaseClient || null;
   let activeUserId = null;
   let knownIds = new Set();
@@ -40,13 +41,16 @@
       if (error) throw error;
 
       const local = readLocal();
+      let previousOwner = null;
+      try { previousOwner = localStorage.getItem(OWNER_KEY); } catch {}
+      const mayMergeLocal = !previousOwner || previousOwner === user.id;
       const merged = new Map((data || []).map(row => [row.product_id, {
         id: row.product_id,
         name: row.product_name,
         detail: row.product_detail || "",
         image: row.product_image || ""
       }]));
-      for (const item of local) merged.set(item.id, item);
+      if (mayMergeLocal) for (const item of local) merged.set(item.id, item);
       const items = [...merged.values()];
       if (items.length) {
         const rows = items.map(item => ({
@@ -62,6 +66,7 @@
         if (saveError) throw saveError;
       }
       writeLocal(items);
+      try { localStorage.setItem(OWNER_KEY, user.id); } catch {}
       activeUserId = user.id;
       knownIds = new Set(items.map(item => item.id));
       announce(items);
