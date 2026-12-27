@@ -1,0 +1,10 @@
+/* Site-wide accessibility foundations */
+.skip-link{position:absolute!important;left:12px;top:-60px;z-index:10000;padding:12px 16px;background:#171412!important;color:#fff!important;border:2px solid #fff;text-decoration:none}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #3f2a22!important;outline-offset:3px!important}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.legal-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}
+.legal-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.waitlist-consent{display:flex;align-items:flex-start;gap:10px;color:var(--text,#171412);font-size:12px;line-height:1.55}
+.waitlist-consent input{width:18px;min-width:18px;height:18px;min-height:18px;margin-top:2px;accent-color:#34231d}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
