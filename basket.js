@@ -1,23 +1,36 @@
 const $=id=>document.getElementById(id);
-function readBag(){try{const items=JSON.parse(localStorage.getItem("supremeBeautyBag")||"[]");return Array.isArray(items)?items:[]}catch(e){return[]}}
+function readBag(){try{const items=JSON.parse(localStorage.getItem("supremeBeautyBag")||"[]");return Array.isArray(items)?items.filter(item=>item&&typeof item==="object"):[]}catch(e){return[]}}
 function writeBag(items){try{localStorage.setItem("supremeBeautyBag",JSON.stringify(items))}catch(e){}}
+function safeImageUrl(value){
+ if(typeof value!=="string"||!value.trim())return null;
+ try{const url=new URL(value,window.location.origin);if(url.protocol!=="https:"&&url.protocol!=="http:")return null;return url.href}catch(e){return null}
+}
 function renderBag(){
- const items=readBag(),count=items.reduce((sum,item)=>sum+(Number(item.quantity)||0),0);
+ const items=readBag(),count=items.reduce((sum,item)=>sum+(Math.max(0,Number(item.quantity)||0)),0);
  $("item-count").textContent=count+" "+(count===1?"item":"items");
  $("summary-items").textContent=count;
  $("header-bag-count").textContent=count;
  $("empty-bag").hidden=items.length>0;
- $("basket-items").innerHTML="";
+ $("basket-items").replaceChildren();
  items.forEach(item=>{
   const template=$("basket-product-template").content.cloneNode(true),article=template.querySelector(".product");
   const image=article.querySelector(".product-image"),info=article.querySelector(".product-info"),end=article.querySelector(".product-end");
-  if(item.image){image.innerHTML='<img src="'+item.image+'" alt="'+(item.alt||item.name)+'" style="width:100%;height:100%;object-fit:cover">';}
-  else image.textContent=item.name.charAt(0);
-  info.querySelector("h3").textContent=item.name;
-  info.querySelector("p").textContent=item.detail||item.category||"Supreme Beauty selection";
+  const name=typeof item.name==="string"?item.name:"Supreme Beauty selection";
+  const imageUrl=safeImageUrl(item.image);
+  if(imageUrl){
+   const img=document.createElement("img");
+   img.src=imageUrl;
+   img.alt=typeof item.alt==="string"?item.alt:name;
+   img.loading="lazy";
+   img.referrerPolicy="no-referrer";
+   img.style.width="100%";img.style.height="100%";img.style.objectFit="cover";
+   image.replaceChildren(img);
+  }else image.textContent=name.charAt(0);
+  info.querySelector("h3").textContent=name;
+  info.querySelector("p").textContent=typeof item.detail==="string"?item.detail:(typeof item.category==="string"?item.category:"Supreme Beauty selection");
   info.querySelector(".price").textContent="Price to be confirmed";
   end.querySelector("strong").textContent="—";
-  const qty=end.querySelector(".qty span");qty.textContent=item.quantity||1;
+  const qty=end.querySelector(".qty span");qty.textContent=Math.max(1,Number(item.quantity)||1);
   const buttons=end.querySelectorAll(".qty button");
   buttons[0].disabled=false;buttons[1].disabled=false;
   buttons[0].addEventListener("click",()=>changeQuantity(item.id,-1));
@@ -30,6 +43,6 @@ function renderBag(){
  $("shipping-progress").style.width="0%";
  $("summary-total").textContent="To be confirmed";
 }
-function changeQuantity(id,delta){const items=readBag(),item=items.find(x=>x.id===id);if(!item)return;item.quantity=(Number(item.quantity)||1)+delta;writeBag(items.filter(x=>x.quantity>0));renderBag()}
+function changeQuantity(id,delta){const items=readBag(),item=items.find(x=>x.id===id);if(!item)return;item.quantity=(Number(item.quantity)||1)+delta;writeBag(items.filter(x=>(Number(x.quantity)||0)>0));renderBag()}
 function removeItem(id){writeBag(readBag().filter(x=>x.id!==id));renderBag()}
 renderBag();
