@@ -6,8 +6,8 @@
  transform:none!important;border:0!important;border-bottom:1px solid #e4d9cf!important;border-radius:0!important;
  background:#fbf6ef!important;color:#34231d!important;box-shadow:none!important;backdrop-filter:blur(14px);
 }
-.site-header .mobile-menu{grid-column:1;grid-row:1;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;width:44px!important;height:44px!important;min-width:44px;min-height:44px;padding:8px!important;margin:0;border:0!important;background:transparent!important;color:#34231d!important;cursor:pointer}
-.site-header .mobile-menu span{display:block!important;width:24px!important;height:1.5px!important;margin:0!important;background:currentColor!important;border-radius:0}
+.site-header .mobile-menu{grid-column:1;grid-row:1;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:44px!important;height:44px!important;min-width:44px;min-height:44px;padding:8px!important;margin:0;border:0!important;background:transparent!important;color:#34231d!important;cursor:pointer}
+.site-header .mobile-menu span{display:block!important;width:18px!important;height:1px!important;min-height:1px!important;margin:0!important;padding:0!important;background:currentColor!important;border:0!important;border-radius:0;flex:0 0 1px}
 .site-header .brand,.site-header .nav-logo{grid-column:2;grid-row:1;justify-self:center!important;display:block!important;margin:0!important;padding:0!important;color:#34231d!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-size:clamp(25px,2.35vw,32px)!important;font-weight:500!important;line-height:1!important;letter-spacing:.16em!important;text-align:center!important;text-transform:uppercase!important;white-space:nowrap!important}
 .site-header .nav-logo img{display:none!important}
 .site-header .header-actions{grid-column:3;grid-row:1;justify-self:end!important;display:flex!important;align-items:center!important;gap:clamp(10px,1.6vw,20px)!important;margin:0!important}
@@ -25,7 +25,7 @@
  .site-header,body.dark .site-header{height:66px!important;padding:0 13px!important}
  .site-header .brand,.site-header .nav-logo{font-size:clamp(18px,5vw,23px)!important;letter-spacing:.12em!important}
  .site-header .mobile-menu{width:40px!important;min-width:40px}
- .site-header .mobile-menu span{width:22px!important}
+ .site-header .mobile-menu span{width:16px!important;height:1px!important;flex-basis:1px}
  .site-header .header-actions{gap:6px!important}
  .site-header .icon-link,.site-header .header-icon{width:23px!important}
  .site-header .icon-link svg,.site-header .header-icon svg{width:18px!important;height:18px!important}
