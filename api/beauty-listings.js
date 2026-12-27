@@ -26,13 +26,15 @@ async function beautyListings(url) {
     upstream.search = new URLSearchParams({q, osm_tag: tag, limit: '35', lat, lon, bbox: bounds.join(',')});
     const response = await fetch(upstream, { signal: AbortSignal.timeout(8500) });
     if (!response.ok) throw new Error('Directory temporarily unavailable');
-    const { features } = await response.json();
+    const payload = await response.json();
+    const features = Array.isArray(payload?.features) ? payload.features : [];
+
     return features.flatMap(({geometry, properties: p}) => {
       const [x,y] = geometry?.coordinates || [];
       if (!p?.name || !Number.isFinite(x) || !Number.isFinite(y) ||
           Math.hypot((x - lon) / dx, (y - lat) / dy) > 1) return [];
       return [{id: p.osm_type + p.osm_id, lat: y, lon: x, tags: {
-        name: p.name, [p.osm_key]: p.osm_value,
+        name: String(p.name).slice(0, 160), [p.osm_key]: p.osm_value,
         ...(type === 'nails' ? { beauty: 'nails' } : {}),
         ...(type === 'barber' ? { hairdressing: 'barber' } : {}),
         'addr:housenumber': p.housenumber, 'addr:street': p.street,
@@ -48,8 +50,12 @@ async function beautyListings(url) {
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET') return res.status(405).end();
-  const url = new URL(req.url, 'https://www.supremexbeauty.com');
-  const result = await beautyListings(url);
-  for (const [name, value] of result.headers) res.setHeader(name, value);
-  return res.status(result.status).send(await result.text());
+  try {
+    const url = new URL(req.url, 'https://www.supremexbeauty.com');
+    const result = await beautyListings(url);
+    for (const [name, value] of result.headers) res.setHeader(name, value);
+    return res.status(result.status).send(await result.text());
+  } catch {
+    return res.status(503).end();
+  }
 };
