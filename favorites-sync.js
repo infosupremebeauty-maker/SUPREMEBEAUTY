@@ -9,14 +9,42 @@
   let syncing = false;
   let queued = false;
 
+  function safeImage(value) {
+    if (typeof value !== "string" || !value.trim() || value.length > 2048) return "";
+    try {
+      const url = new URL(value, window.location.origin);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch { return ""; }
+  }
+
+  function normalizeItem(item) {
+    if (!item || typeof item.id !== "string" || !item.id.trim() || item.id.length > 120 ||
+        typeof item.name !== "string" || !item.name.trim() || item.name.length > 160) return null;
+    return {
+      id: item.id,
+      name: item.name,
+      detail: typeof item.detail === "string" ? item.detail.slice(0, 240) : "",
+      image: safeImage(item.image)
+    };
+  }
+
   function readLocal() {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || "[]");
-      return Array.isArray(value) ? value.filter(item =>
-        item && typeof item.id === "string" && item.id.length <= 120 &&
-        typeof item.name === "string" && item.name.length <= 160
-      ) : [];
+      return Array.isArray(value) ? value.map(normalizeItem).filter(Boolean) : [];
     } catch { return []; }
+  }
+
+  function clearSignedInCache() {
+    try {
+      if (localStorage.getItem(OWNER_KEY)) {
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(OWNER_KEY);
+        announce([]);
+      }
+    } catch (error) {
+      console.warn("The previous account's local favorites could not be cleared.", error);
+    }
   }
 
   function writeLocal(items) {
@@ -44,12 +72,12 @@
       let previousOwner = null;
       try { previousOwner = localStorage.getItem(OWNER_KEY); } catch {}
       const mayMergeLocal = !previousOwner || previousOwner === user.id;
-      const merged = new Map((data || []).map(row => [row.product_id, {
+      const merged = new Map((data || []).map(row => normalizeItem({
         id: row.product_id,
         name: row.product_name,
         detail: row.product_detail || "",
         image: row.product_image || ""
-      }]));
+      })).filter(Boolean).map(item => [item.id, item]));
       if (mayMergeLocal) for (const item of local) merged.set(item.id, item);
       const items = [...merged.values()];
       if (items.length) {
@@ -126,12 +154,14 @@
     const { data, error } = await supabase.auth.getSession();
     if (error) console.warn("Favorites session check failed:", error.message);
     if (data?.session?.user) await syncForUser(data.session.user);
+    else clearSignedInCache();
     supabase.auth.onAuthStateChange((event, session) => {
       if (session?.user && event !== "TOKEN_REFRESHED") {
         setTimeout(() => syncForUser(session.user), 0);
       } else if (event === "SIGNED_OUT") {
         activeUserId = null;
         knownIds = new Set();
+        clearSignedInCache();
       }
     });
   }
