@@ -1,6 +1,7 @@
 (function(){
   const KEY="supremeBeautyFavorites";
-  function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value:[]}catch(e){return[]}}
+  function safeImage(value){if(typeof value!=="string"||!value.trim()||value.length>2048)return"";try{const url=new URL(value,window.location.origin);return url.protocol==="https:"||url.protocol==="http:"?url.href:""}catch(e){return""}}
+  function read(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value.slice(0,100).filter(item=>item&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=120&&typeof item.name==="string"&&item.name.trim()&&item.name.length<=160).map(item=>({id:item.id,name:item.name,detail:typeof item.detail==="string"?item.detail.slice(0,240):"",image:safeImage(item.image)})):[]}catch(e){return[]}}
   function write(items){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
   function add(item){const items=read();if(!items.some(x=>x.id===item.id)){items.push(item);write(items)}document.dispatchEvent(new CustomEvent("supremebeauty:favorites-updated",{detail:{items}}))}
   document.querySelectorAll("[data-favorite-id]").forEach(button=>{
