@@ -58,7 +58,10 @@
 </section>
 </main>
 <footer class="footer"><img src="SBlogo.PNG" alt="Supreme Beauty Logo"><div><p>© 2026 Supreme Beauty.</p></div></footer>
-<script src="script.js"></script><script src="favorites.js"></script><script src="chatbot.js" defer></script><script>
+<script src="script.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="supabase-client.js"></script>
+<script src="favorites-sync.js"></script>
+<script src="favorites.js"></script><script src="chatbot.js" defer></script><script>
 (()=>{const button=document.querySelector('.site-header .mobile-menu');const menu=document.querySelector('.site-header .nav-links');if(!button||!menu)return;button.addEventListener('click',()=>{const open=menu.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('click',e=>{if(!e.target.closest('.site-header')){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}})})();
 </script>
 </body></html>
