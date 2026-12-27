@@ -351,6 +351,7 @@
     }
   </style>
 <link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="accessibility.css">
 </head>
 <body class="about-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -438,7 +439,7 @@
     </section>
   </main>
 
-  <footer class="footer"><img src="SBlogo.PNG" alt="Supreme Beauty Logo"><div><p>© 2026 Supreme Beauty.</p></div></footer>
+  <footer class="footer"><img src="SBlogo.PNG" alt="Supreme Beauty"><div><p>© 2026 Supreme Beauty.</p></div><nav class="legal-links" aria-label="Legal and accessibility"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookie-notice.html">Cookie Notice</a><a href="accessibility.html">Accessibility</a></nav></footer>
 <script src="script.js"></script><script src="favorites.js"></script><script src="chatbot.js" defer></script>
 <script>
 (()=>{const button=document.querySelector('.site-header .mobile-menu');const menu=document.querySelector('.site-header .nav-links');if(!button||!menu)return;button.addEventListener('click',()=>{const open=menu.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('click',e=>{if(!e.target.closest('.site-header')){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}})})();
