@@ -21,6 +21,7 @@ main{width:min(1240px,100%);margin:0 auto;padding:clamp(44px,6vw,78px) clamp(22p
 @media(max-width:560px){.announcement-bar{font-size:9px;letter-spacing:.12em}.topbar{grid-template-columns:1fr auto 1fr;height:66px;padding:0 17px}.nav-links{gap:0}.nav-links a:not(:first-child){display:none}.nav-links a:first-child{font-size:0;width:22px;height:22px}.nav-links a:first-child:before{content:"";display:block;width:17px;height:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:4px}.brand{font-size:21px;letter-spacing:.13em}.header-actions{gap:11px}main{padding:38px 18px 25px}.intro{margin-bottom:26px}.intro h1{font-size:43px}.favorites-panel{padding:18px}.favorite-grid{grid-template-columns:1fr 1fr;gap:12px}.favorite-card{padding:9px}.favorite-info h2{font-size:18px}.footer{flex-direction:column}}
 </style>
 <link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="accessibility.css">
 </head>
 <body>
 <div class="announcement-bar">Free shipping on orders over $200</div>
@@ -45,7 +46,7 @@ main{width:min(1240px,100%);margin:0 auto;padding:clamp(44px,6vw,78px) clamp(22p
 </section>
 <section class="signin"><p class="eyebrow">Keep what you love</p><h2>Don't lose your favorites.</h2><p>Sign in to keep your saved styles connected to your account and access them across your devices.</p><a href="account.html">Sign in</a></section>
 </main>
-<footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span></footer>
+<footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span><nav class="legal-links" aria-label="Legal and accessibility"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookie-notice.html">Cookie Notice</a><a href="accessibility.html">Accessibility</a></nav></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script src="supabase-client.js"></script>
 <script src="favorites-sync.js"></script>
