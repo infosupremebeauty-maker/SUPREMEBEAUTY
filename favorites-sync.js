@@ -105,7 +105,13 @@
       if (queued) {
         queued = false;
         const { data } = await supabase.auth.getUser();
-        if (data?.user?.id === activeUserId) await syncForUser(data.user);
+        if (data?.user?.id && data.user.id !== activeUserId) {
+          await syncForUser(data.user);
+        } else if (!data?.user) {
+          activeUserId = null;
+          knownIds = new Set();
+          clearSignedInCache();
+        }
       }
     }
   }
