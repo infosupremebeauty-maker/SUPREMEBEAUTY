@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-function readBag(){try{const items=JSON.parse(localStorage.getItem("supremeBeautyBag")||"[]");return Array.isArray(items)?items.filter(item=>item&&typeof item==="object"):[]}catch(e){return[]}}
+function readBag(){try{const items=JSON.parse(localStorage.getItem("supremeBeautyBag")||"[]");return Array.isArray(items)?items.slice(0,100).filter(item=>item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.id==="string"&&item.id.trim()&&item.id.length<=120).map(item=>({id:item.id,name:typeof item.name==="string"?item.name.slice(0,160):"Supreme Beauty selection",detail:typeof item.detail==="string"?item.detail.slice(0,240):"",category:typeof item.category==="string"?item.category.slice(0,80):"",alt:typeof item.alt==="string"?item.alt.slice(0,200):"",image:safeImageUrl(item.image),quantity:Math.min(99,Math.max(1,Math.floor(Number(item.quantity)||1)))})):[]}catch(e){return[]}}
 function writeBag(items){try{localStorage.setItem("supremeBeautyBag",JSON.stringify(items))}catch(e){}}
 function safeImageUrl(value){
  if(typeof value!=="string"||!value.trim())return null;
