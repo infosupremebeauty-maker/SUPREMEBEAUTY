@@ -56,7 +56,7 @@
       marketing_opt_in: metadata.marketing_opt_in === true,
       updated_at: new Date().toISOString()
     };
-    const { error } = await supabase.from("profiles").upsert(profile, { onConflict: "id" });
+    const { error } = await supabase.from("profiles").upsert(profile, { onConflict: "id" }).catch((cause) => ({ error: { message: cause?.message || "Network request failed." } }));
     if (error) {
       console.error("Profile sync failed:", error.message);
       return false;
@@ -107,7 +107,7 @@
           marketing_opt_in: fields.get("marketing") === "on"
         }
       }
-    });
+    }).catch((cause) => ({ data: null, error: { message: cause?.message || "We couldn't reach the sign-in service. Check your connection and try again." } }));
     setBusy(form, false);
     if (error) {
       setStatus("status", error.message, true);
@@ -133,7 +133,7 @@
     const { data, error } = await supabase.auth.signInWithPassword({
       email: String(fields.get("email") || "").trim(),
       password: String(fields.get("password") || "")
-    });
+    }).catch((cause) => ({ data: null, error: { message: cause?.message || "We couldn't reach the sign-in service. Check your connection and try again." } }));
     setBusy(form, false);
     if (error) {
       setStatus("loginStatus", error.message, true);
@@ -159,7 +159,7 @@
     setStatus("loginStatus", "Sending password reset email…");
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: accountUrl()
-    });
+    }).catch((cause) => ({ error: { message: cause?.message || "We couldn't send the reset email. Check your connection and try again." } }));
     button.disabled = false;
     setStatus(
       "loginStatus",
@@ -176,7 +176,7 @@
     if (!form.reportValidity()) return;
     setStatus("resetStatus", "");
     setBusy(form, true, "Updating password…");
-    const { error } = await supabase.auth.updateUser({ password: next.value });
+    const { error } = await supabase.auth.updateUser({ password: next.value }).catch((cause) => ({ error: { message: cause?.message || "We couldn't update your password. Check your connection and try again." } }));
     setBusy(form, false);
     if (error) {
       setStatus("resetStatus", error.message, true);
@@ -198,7 +198,7 @@
 
   $("signout")?.addEventListener("click", async () => {
     $("signout").disabled = true;
-    const { error } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut().catch((cause) => ({ error: { message: cause?.message || "We couldn't complete sign out. Check your connection and try again." } }));
     $("signout").disabled = false;
     if (error) {
       setStatus("accountStatus", error.message, true);
@@ -231,7 +231,7 @@
   });
 
   (async () => {
-    const { data, error } = await supabase.auth.getSession();
+    const { data, error } = await supabase.auth.getSession().catch((cause) => ({ data: { session: null }, error: { message: cause?.message || "Session check failed." } }));
     if (error) console.error("Session check failed:", error.message);
     if (data.session?.user) {
       await saveProfile(data.session.user);
