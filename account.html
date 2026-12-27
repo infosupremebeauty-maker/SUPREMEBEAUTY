@@ -88,6 +88,7 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
 .mobile-menu span{background:#21120e}
 </style>
 <link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="accessibility.css">
 </head>
 <body>
 <div class="announcement-bar">Free shipping on orders over $200</div>
@@ -137,7 +138,7 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
           <input name="last" autocomplete="family-name" maxlength="80" placeholder="Last name" required>
         </label>
         <label class="field">Email address
-          <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
         </label>
         <label class="field">Password
           <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Create a password" required>
@@ -148,8 +149,8 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
         </label>
         <div class="check-group">
           <label class="check show-password"><input type="checkbox" id="show"> <span>Show password</span></label>
-          <label class="check"><input type="checkbox" name="marketing"> <span>Email me new arrivals and offers <span class="password-hint">(optional)</span></span></label>
-          <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="terms.html">Terms &amp; Conditions</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
+          <label class="check"><input type="checkbox" name="marketing" value="yes"> <span>Email me new arrivals and offers <span class="password-hint">(optional)</span></span></label>
+          <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="terms.html">Terms of Use</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</span></label>
         </div>
         <button class="primary" type="submit">Create account</button>
       </form>
@@ -182,7 +183,7 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
     </section>
   </div>
 </main>
-<footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span></footer>
+<footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span><nav class="legal-links" aria-label="Legal and accessibility"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookie-notice.html">Cookie Notice</a><a href="accessibility.html">Accessibility</a></nav></footer>
 <script src="script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script src="supabase-client.js"></script>
