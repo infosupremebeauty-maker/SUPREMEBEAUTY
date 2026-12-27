@@ -14,18 +14,31 @@ ABOUT THE SITE (answer these from this info):
 SCIENCE QUESTIONS NOT COVERED ABOVE: always use web search, rely only on the peer-reviewed or clinical-guideline sources it returns, and summarize them in your own words. Say what the evidence does and does not show. If you cannot find a solid peer-reviewed source, say so honestly rather than guessing. Do not write URLs in your answer; the sources are shown to the user automatically.
 RULES: You are not a doctor. No diagnosing, no dosing advice, no miracle claims; suggest a clinician or dermatologist when appropriate. Never invent studies. For off-topic questions, answer briefly and kindly steer back to beauty.`;
 const DOMAINS = ['pubmed.ncbi.nlm.nih.gov','pmc.ncbi.nlm.nih.gov','ncbi.nlm.nih.gov','nih.gov','jamanetwork.com','bmj.com','nejm.org','thelancet.com','sciencedirect.com','onlinelibrary.wiley.com','link.springer.com','nature.com','jaad.org','aad.org','cochranelibrary.com','who.int','cdc.gov','fda.gov','academic.oup.com','journals.sagepub.com','frontiersin.org','plos.org','mdpi.com','cureus.com'];
+// Best-effort per-instance backstop. Vercel Firewall provides the distributed edge limit.
 const hits = new Map();
+const ALLOWED_ORIGINS = new Set(['https://www.supremexbeauty.com','https://supremexbeauty.com']);
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  const origin = req.headers.origin;
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return res.status(403).json({ error: 'origin not allowed' });
+  if (!String(req.headers['content-type'] || '').toLowerCase().includes('application/json')) {
+    return res.status(415).json({ error: 'JSON required' });
+  }
+  let bodySize = 0;
+  try { bodySize = Buffer.byteLength(JSON.stringify(req.body || {}), 'utf8'); } catch (e) {
+    return res.status(400).json({ error: 'bad request' });
+  }
+  if (bodySize > 12000) return res.status(413).json({ error: 'request too large' });
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return res.status(503).json({ error: 'not configured' });
   const ip = String(req.headers['x-forwarded-for'] || 'x').split(',')[0].trim();
   const now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 3600000);
   if (arr.length >= 30) return res.status(429).json({ error: 'slow down' });
   arr.push(now); hits.set(ip, arr);
-  let msgs = Array.isArray(req.body && req.body.messages) ? req.body.messages : [];
-  msgs = msgs.filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
-             .slice(-8).map(m => ({ role: m.role, content: m.content.slice(0, 1000) }));
+  const incoming = Array.isArray(req.body && req.body.messages) ? req.body.messages.slice(-8) : [];
+  const msgs = incoming.filter(m => m && (m.role === 'user' || m.role === 'assistant') &&
+    typeof m.content === 'string' && m.content.trim() && m.content.length <= 1000)
+    .map(m => ({ role: m.role, content: m.content.trim() }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return res.status(400).json({ error: 'bad request' });
   try {
