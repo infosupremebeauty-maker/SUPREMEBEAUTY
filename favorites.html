@@ -46,6 +46,9 @@ main{width:min(1240px,100%);margin:0 auto;padding:clamp(44px,6vw,78px) clamp(22p
 <section class="signin"><p class="eyebrow">Keep what you love</p><h2>Don't lose your favorites.</h2><p>Sign in to keep your saved styles connected to your account and access them across your devices.</p><a href="account.html">Sign in</a></section>
 </main>
 <footer class="footer"><strong>Supreme Beauty</strong><span>© 2026 Supreme Beauty. Beauty you can trust.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="supabase-client.js"></script>
+<script src="favorites-sync.js"></script>
 <script src="favorites.js"></script>
 <script>
 (()=>{const button=document.querySelector('.site-header .mobile-menu');const menu=document.querySelector('.site-header .nav-links');if(!button||!menu)return;button.addEventListener('click',()=>{const open=menu.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu')});document.addEventListener('click',e=>{if(!e.target.closest('.site-header')){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}})})();
