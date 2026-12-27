@@ -115,7 +115,7 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
       <p class="account-subtitle">Sign in to your Supreme Beauty account.</p>
       <form id="login" class="form-fields">
         <label class="field">Email address
-          <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
         </label>
         <label class="field">Password
           <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
@@ -131,10 +131,10 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
       <p class="account-subtitle">Join Supreme Beauty and keep the styles you love close.</p>
       <form id="signup" class="form-fields">
         <label class="field">First name
-          <input name="first" autocomplete="given-name" placeholder="First name" required>
+          <input name="first" autocomplete="given-name" maxlength="80" placeholder="First name" required>
         </label>
         <label class="field">Last name
-          <input name="last" autocomplete="family-name" placeholder="Last name" required>
+          <input name="last" autocomplete="family-name" maxlength="80" placeholder="Last name" required>
         </label>
         <label class="field">Email address
           <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -176,7 +176,7 @@ main{width:min(1120px,100%);margin:0 auto;padding:clamp(42px,6vw,78px) clamp(20p
     <section class="account-card" id="signedInView" aria-labelledby="accountGreeting" hidden>
       <h2 id="accountGreeting">You're signed in.</h2>
       <p class="account-subtitle" id="accountEmail"></p>
-      <p class="account-subtitle">Your Supreme Beauty account is ready. Your saved favorites will be connected next.</p>
+      <p class="account-subtitle">Your Supreme Beauty account is ready. Your saved favorites are connected to your account.</p>
       <button class="primary" id="signout" type="button">Sign out</button>
       <p class="status" id="accountStatus" role="status" aria-live="polite"></p>
     </section>
