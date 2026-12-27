@@ -1,0 +1,25 @@
+:root{--legal-bg:#eee9e1;--legal-paper:#f8f5f0;--legal-ink:#28231f;--legal-muted:#5f574f;--legal-line:#d5cabe}
+body{margin:0;background:var(--legal-bg);color:var(--legal-ink);font:400 15px/1.75 Inter,Arial,sans-serif}
+.announcement-bar{min-height:34px;display:flex;align-items:center;justify-content:center;padding:7px 16px;background:#28231f;color:#f8f5f0;font-size:10px;font-weight:600;letter-spacing:.16em;text-align:center;text-transform:uppercase}
+.site-header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:78px;padding:0 clamp(20px,5vw,76px);background:rgba(238,233,225,.97);border-bottom:1px solid var(--legal-line)}
+.brand{justify-self:center;font:500 clamp(24px,2.3vw,32px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--legal-ink)}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:16px}.icon-link{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.5vw,38px);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.mobile-menu{display:none;background:transparent;border:0;padding:8px;color:var(--legal-ink)}.mobile-menu span{display:block;width:22px;height:2px;margin:5px;background:currentColor}
+.legal-main{width:min(980px,100%);margin:0 auto;padding:70px 26px 100px}
+.legal-heading{text-align:center;padding:18px 0 46px;border-bottom:1px solid var(--legal-line)}
+.legal-heading .eyebrow{color:#71584e;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.legal-heading h1{margin:12px 0;font:500 clamp(42px,6vw,68px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.035em}
+.legal-heading>p:not(.eyebrow){max-width:640px;margin:0 auto;color:var(--legal-muted)}
+.legal-updated{padding-top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.legal-copy{max-width:760px;margin:0 auto;padding-top:36px}
+.legal-copy h2{margin:34px 0 10px;font:500 23px/1.25 "Playfair Display",Georgia,serif}
+.legal-copy p{margin:0 0 14px;color:#514940}
+.legal-copy a{color:#49352d;text-decoration:underline;text-underline-offset:3px}
+.legal-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:28px clamp(22px,5vw,68px);border-top:1px solid var(--legal-line);color:#5f574f;font-size:11px}
+.legal-footer nav{display:flex;flex-wrap:wrap;gap:20px}.legal-footer a{text-decoration:underline;text-underline-offset:3px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:12px 16px;background:#171412;color:#fff;text-decoration:none}.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #4b3027!important;outline-offset:3px!important}
+button,a,input,select,textarea{touch-action:manipulation}
+@media(max-width:760px){.site-header{grid-template-columns:40px 1fr 40px;min-height:68px;padding:0 15px}.mobile-menu{display:block}.brand{grid-column:2;font-size:21px}.header-actions{display:none}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:22px;background:var(--legal-bg);border-bottom:1px solid var(--legal-line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.legal-main{padding:48px 20px 70px}.legal-footer{align-items:flex-start;flex-direction:column}.legal-footer nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
